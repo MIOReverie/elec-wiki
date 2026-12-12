@@ -145,7 +145,7 @@ export function sub(
 
 export function resistor(x: number, y: number, o: ElOpt = {}): string {
   const h = o.half ?? 24
-  return g(
+  return g('resistor',
     x,
     y,
     o,
@@ -159,7 +159,7 @@ export function resistor(x: number, y: number, o: ElOpt = {}): string {
 /** 电阻的欧姆定律说明用：把 R 换成滑动变阻器 */
 export function rheostat(x: number, y: number, o: ElOpt = {}): string {
   const h = o.half ?? 24
-  return g(
+  return g('resistor',
     x,
     y,
     o,
@@ -176,7 +176,7 @@ export function capacitor(x: number, y: number, o: ElOpt & { polar?: boolean } =
   const h = o.half ?? 22
   const top = o.polar ? -13 : -10
   const bot = o.polar ? -2 : 10
-  return g(
+  return g('capacitor',
     x,
     y,
     o,
@@ -192,7 +192,7 @@ export function capacitor(x: number, y: number, o: ElOpt & { polar?: boolean } =
 /** 可变电容（电机起动电容） */
 export function capVar(x: number, y: number, o: ElOpt = {}): string {
   const h = o.half ?? 22
-  return g(
+  return g('capacitor',
     x,
     y,
     o,
@@ -213,7 +213,7 @@ export function inductor(x: number, y: number, o: ElOpt & { turns?: number; core
   const w = n * r // 线圈半宽：n 个半圆 each 宽 2r → 总宽 n·2r，关于中心对称
   let d = `M${-w} 0 `
   for (let i = 0; i < n; i++) d += `a${r} ${r} 0 0 1 ${2 * r} 0 `
-  return g(
+  return g('inductor',
     x,
     y,
     o,
@@ -235,7 +235,7 @@ export function coupledInductor(x: number, y: number, o: ElOpt = {}): string {
     d += `L16 ${oy}`
     return `<path d="${d}" fill="none"/>`
   }
-  return g(
+  return g('winding',
     x,
     y,
     o,
@@ -250,7 +250,7 @@ export function coupledInductor(x: number, y: number, o: ElOpt = {}): string {
 
 export function sourceDC(x: number, y: number, o: ElOpt = {}): string {
   const h = o.half ?? 26
-  return g(
+  return g('sourceDC',
     x,
     y,
     o,
@@ -264,7 +264,7 @@ export function sourceDC(x: number, y: number, o: ElOpt = {}): string {
 
 export function sourceAC(x: number, y: number, o: ElOpt = {}): string {
   const h = o.half ?? 26
-  return g(
+  return g('sourceAC',
     x,
     y,
     o,
@@ -280,7 +280,7 @@ export function sourceAC(x: number, y: number, o: ElOpt = {}): string {
 export function sourceI(x: number, y: number, o: ElOpt & { dir?: 1 | -1 } = {}): string {
   const h = o.half ?? 24
   const d = o.dir ?? 1
-  return g(
+  return g('sourceI',
     x,
     y,
     o,
@@ -295,7 +295,7 @@ export function sourceI(x: number, y: number, o: ElOpt & { dir?: 1 | -1 } = {}):
 
 /** 继电器 / 接触器线圈（矩形框，GB/T 4728 控制电路线圈；label 画在框内） */
 export function coil(x: number, y: number, o: ElOpt & { on?: boolean } = {}): string {
-  return g(
+  return g('coil',
     x,
     y,
     o,
@@ -307,7 +307,7 @@ export function coil(x: number, y: number, o: ElOpt & { on?: boolean } = {}): st
 
 /** 三相异步电动机（圆 + M，下方 3~） */
 export function motor(x: number, y: number, o: ElOpt = {}): string {
-  return g(
+  return g('motor',
     x,
     y,
     o,
@@ -353,19 +353,19 @@ export function sw(
   } else {
     blades = node(-8, 0) + node(8, 0) + (closed && !nc ? wire(-8, 0, 8, 0) : wire(-8, 0, 7, nc ? -3 : -11))
   }
-  return g(x, y, o, wire(-h, 0, -8, 0) + blades + wire(8, 0, h, 0) + (o.label ? txt(0, -18, o.label, { size: 12, dy: o.dy }) : ''))
+  return g('switch', x, y, o, wire(-h, 0, -8, 0) + blades + wire(8, 0, h, 0) + (o.label ? txt(0, -18, o.label, { size: 12, dy: o.dy }) : ''))
 }
 
 /** 熔断器 */
 export function fuse(x: number, y: number, o: ElOpt = {}): string {
   const h = o.half ?? 20
-  return g(x, y, o, wire(-h, 0, -8, 0) + rect(-8, -4, 16, 8, 3) + wire(8, 0, h, 0) + (o.label ? txt(0, -14, o.label, { size: 11, dy: o.dy }) : ''))
+  return g('fuse', x, y, o, wire(-h, 0, -8, 0) + rect(-8, -4, 16, 8, 3) + wire(8, 0, h, 0) + (o.label ? txt(0, -14, o.label, { size: 11, dy: o.dy }) : ''))
 }
 
 export function lamp(x: number, y: number, o: ElOpt & { on?: boolean } = {}): string {
   const h = o.half ?? 22
   const c = o.on ? 'var(--vp-c-brand-1)' : undefined
-  return g(
+  return g('lamp',
     x,
     y,
     o,
@@ -386,7 +386,7 @@ export function meter(
 ): string {
   const h = o.half ?? 22
   const t = o.type ?? 'A'
-  return g(
+  return g('meter',
     x,
     y,
     o,
@@ -407,18 +407,18 @@ export function diode(x: number, y: number, o: ElOpt & { dir?: 1 | -1; zener?: b
   const tri = dir === 1
     ? solid([[-5, -8], [5, 0], [-5, 8]])
     : solid([[5, -8], [-5, 0], [5, 8]])
-  const bar = tri
+  const bar = dir === 1
     ? `<line x1="5" y1="-10" x2="5" y2="10" stroke-width="2.4"/>`
     : `<line x1="-5" y1="-10" x2="-5" y2="10" stroke-width="2.4"/>`
   const zk = o.zener
-    ? tri
+    ? dir === 1
       ? poly([[5, -10], [2, -10], [2, 10], [5, 10]])
       : poly([[-5, -10], [-2, -10], [-2, 10], [-5, 10]])
     : ''
   const ledArrows = o.led
     ? arrow(10, -4, 17, -13) + arrow(16, -4, 23, -13)
     : ''
-  return g(
+  return g('diode',
     x,
     y,
     o,
@@ -434,24 +434,27 @@ export function bjt(x: number, y: number, o: ElOpt & { type?: 'npn' | 'pnp'; fli
   const up = -18 * flip
   const dn = 18 * flip
   const arrowOut = t === 'npn'
-  const a1 = arrowOut ? arrow(2, dn, 10, dn + 8 * flip) : arrow(10, dn + 8 * flip, 2, dn)
-  return g(
+  const emitterX = -10
+  const emitterY = 9 * flip
+  const tipX = 6
+  const tipY = dn * .78
+  const a1 = arrowOut ? arrow(emitterX, emitterY, tipX, tipY) : arrow(tipX, tipY, emitterX, emitterY)
+  return g('bjt',
     x,
     y,
     o,
     `<line x1="-10" y1="-9" x2="-10" y2="9" stroke-width="2.6"/>` +
       wire(-22, 0, -10, 0) +
-      wire(-10, -9, 6, up * 0.78) + wire(6, up * 0.78, 6, up) +
-      wire(-10, 9, 6, dn * 0.78) + wire(6, dn * 0.78, 6, dn) +
+      wire(-10, -9 * flip, 6, up * 0.78) + wire(6, up * 0.78, 6, up) +
+      wire(tipX, tipY, tipX, dn) +
       a1 +
-      `<circle cx="6" cy="${up}" r="2.4" fill="none"/>` +
       (o.label ? txt(-22, 0, o.label, { anchor: 'end', size: 12, italic: true, dy: -10 }) : '')
   )
 }
 
 /** NMOS（增强型），竖直放置：d 上 s 下，g 左 */
 export function nmos(x: number, y: number, o: ElOpt = {}): string {
-  return g(
+  return g('nmos',
     x,
     y,
     o,
@@ -469,7 +472,7 @@ export function nmos(x: number, y: number, o: ElOpt = {}): string {
 /** 集成运放（+ 在上，- 在下） */
 export function opamp(x: number, y: number, o: ElOpt & { flip?: boolean; gain?: string } = {}): string {
   const f = o.flip ? -1 : 1
-  return g(
+  return g('opamp',
     x,
     y,
     o,
@@ -495,7 +498,7 @@ export function transformer(x: number, y: number, o: ElOpt & { core?: boolean; t
     return `<path d="${d}" fill="none"/>`
   }
   const t = o.turns ?? [4, 6]
-  return g(
+  return g('winding',
     x,
     y,
     o,
@@ -507,7 +510,7 @@ export function transformer(x: number, y: number, o: ElOpt & { core?: boolean; t
 
 /** 互感器（电流互感器 CT 符号） */
 export function ct(x: number, y: number, o: ElOpt = {}): string {
-  return g(x, y, o, `<circle cx="0" cy="0" r="13" fill="none" stroke-width="1.6"/>` + wire(-20, 0, 20, 0))
+  return g('winding', x, y, o, `<circle cx="0" cy="0" r="13" fill="none" stroke-width="1.6"/>` + wire(-20, 0, 20, 0))
 }
 
 /* ------------------------------------------------------------------ 逻辑门 */
@@ -548,7 +551,7 @@ export function gate(x: number, y: number, kind: Gate, o: { label?: string; scal
   }
   const body = `<path d="${b.d}" class="sf-fill"/>`
   return (
-    `<g transform="translate(${pt(x, y)}) scale(${s})">` +
+    `<g data-part="gate" data-label="${kind.toUpperCase()}" transform="translate(${pt(x, y)}) scale(${s})">` +
     inner + body +
     (o.label ? txt(0, -20, o.label, { size: 11 }) : '') +
     `</g>`
@@ -647,7 +650,7 @@ export function seg(
   const dy = y2 - y1
   const cx = (x1 + x2) / 2
   const cy = (y1 + y2) / 2
-  const rot = Math.round((Math.atan2(dy, dx) * 180) / Math.PI)
+  const rot = (Math.atan2(dy, dx) * 180) / Math.PI
   const rad = (rot * Math.PI) / 180
   const ux = Math.cos(rad)
   const uy = Math.sin(rad)
@@ -663,7 +666,7 @@ export function seg(
   }
   return (
     wire(x1, y1, cx - half * ux, cy - half * uy) +
-    core +
+    (o.label ? core.replace('<g ', '<g data-label="' + esc(o.label).replace(/"/g, '&quot;') + '" ') : core) +
     wire(cx + half * ux, cy + half * uy, x2, y2) +
     label
   )
@@ -677,9 +680,9 @@ export function seg(
  *  注意：内容以局部原点为中心，所以「平移 + 旋转」就是绕自身中心旋转；
  *  不要写成 translate(x,y) rotate(θ) translate(-x,-y) —— 那等于把位于原点的
  *  内容绕 (x,y) 旋转，元素会被甩到画布外（本项目 2026-10-15 实测踩坑）。 */
-function g(x: number, y: number, o: ElOpt, inner: string): string {
+function g(part: string, x: number, y: number, o: ElOpt, inner: string): string {
   const t = o.rot ? `translate(${pt(x, y)}) rotate(${o.rot})` : `translate(${pt(x, y)})`
-  return `<g transform="${t}">${inner}</g>`
+  return `<g data-part="${part}" transform="${t}">${inner}</g>`
 }
 
 export function esc(s: string): string {
