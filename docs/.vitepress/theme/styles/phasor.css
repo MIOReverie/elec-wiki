@@ -1,0 +1,184 @@
+/* 正文和关键电路优先，实验控制次之。侧栏和导航沿用 VitePress，
+   页面表面使用纸白、深蓝两套颜色，边框圆角沿用 --wiki-radius。 */
+.VPDoc:has(.phasor-hero) {
+  --ph-paper: hsl(43 46% 98%);
+  --ph-card: hsl(0 0% 100%);
+  --ph-soft: hsl(42 36% 95%);
+  --ph-ink: hsl(222 27% 16%);
+  --ph-muted: hsl(219 14% 35%);
+  --ph-line: hsl(215 16% 81%);
+  --ph-grid: hsl(217 20% 86%);
+  --ph-blue: hsl(215 77% 43%);
+  --ph-amber: hsl(31 92% 32%);
+  --ph-green: hsl(163 70% 27%);
+  --ph-warn: hsl(42 91% 44%);
+  --ph-warn-bg: hsl(42 90% 93%);
+  --ph-danger: hsl(9 70% 53%);
+  --ph-danger-bg: hsl(11 82% 94%);
+  color: var(--ph-ink);
+  background: var(--ph-paper);
+}
+.dark .VPDoc:has(.phasor-hero) {
+  --ph-paper: hsl(222 45% 11%);
+  --ph-card: hsl(222 40% 15%);
+  --ph-soft: hsl(222 35% 18%);
+  --ph-ink: hsl(216 33% 93%);
+  --ph-muted: hsl(217 23% 73%);
+  --ph-line: hsl(218 30% 34%);
+  --ph-grid: hsl(219 29% 29%);
+  --ph-blue: hsl(213 100% 75%);
+  --ph-amber: hsl(39 100% 71%);
+  --ph-green: hsl(158 75% 62%);
+  --ph-warn: hsl(40 91% 64%);
+  --ph-warn-bg: hsl(36 44% 17%);
+  --ph-danger: hsl(10 93% 73%);
+  --ph-danger-bg: hsl(8 39% 19%);
+}
+.VPDoc:has(.phasor-hero) .pbar { display: none; }
+.VPDoc:has(.phasor-hero) .vp-doc {
+  line-height: 1.75;
+  color: var(--ph-ink);
+  --vp-c-text-1: var(--ph-ink);
+  --vp-c-text-2: var(--ph-muted);
+  --vp-c-text-3: var(--ph-muted);
+  --vp-c-divider: var(--ph-line);
+  --vp-c-bg-soft: var(--ph-soft);
+  --vp-c-bg-alt: var(--ph-soft);
+  --vp-c-bg: var(--ph-card);
+  --vp-c-brand-1: var(--ph-blue);
+}
+@media (min-width: 1280px) {
+  .VPDoc.has-aside:has(.phasor-hero) > .container > .content > .content-container { max-width: 840px; }
+  .VPDoc:has(.phasor-hero) > .container { max-width: 1264px; }
+}
+.VPDoc:has(.phasor-hero) .content,
+.VPDoc:has(.phasor-hero) .content-container { min-width: 0; }
+.phasor-hero {
+  margin: 18px 0 24px;
+  padding: clamp(16px, 3vw, 27px);
+  border: 1px solid var(--ph-line);
+  border-radius: var(--wiki-radius);
+  background: linear-gradient(115deg, var(--ph-card), var(--ph-soft));
+}
+.phasor-hero > p { margin: 0; }
+.phasor-hero > p:first-child { font-size: clamp(17px, 2.1vw, 21px); }
+.phasor-hero > p + p { margin-top: 9px; }
+.vp-doc .phasor-prep .details {
+  border-radius: 24px;
+  padding: 10px 16px;
+  margin: 16px 0;
+  background: var(--ph-card);
+  border: 1px solid var(--ph-line);
+}
+.vp-doc .phasor-prep .details summary { margin: 0; }
+.vp-doc .phasor-prep .details[open] { border-radius: var(--wiki-radius); }
+.vp-doc:has(.phasor-hero) h2 { scroll-margin-top: 80px; margin-top: 40px; }
+.vp-doc:has(.phasor-hero) h2:first-of-type { margin-top: 24px; }
+.vp-doc:has(.phasor-hero) .custom-block.warning,
+.vp-doc:has(.phasor-hero) .custom-block.danger {
+  border: 1px solid var(--ph-line);
+  border-inline-start: 4px solid var(--ph-warn);
+  background: var(--ph-warn-bg);
+  box-shadow: inset 4px 0 14px -12px var(--ph-warn);
+  color: var(--ph-ink);
+}
+.vp-doc:has(.phasor-hero) .custom-block.danger {
+  border-inline-start-color: var(--ph-danger);
+  background: var(--ph-danger-bg);
+  box-shadow: inset 4px 0 14px -12px var(--ph-danger);
+}
+.vp-doc:has(.phasor-hero) .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 9px 0;
+  margin: 14px 0;
+}
+.vp-doc:has(.phasor-hero) table { width: max-content; max-width: 100%; overflow-x: auto; }
+.phasor-example {
+  display: flow-root;
+  margin: 20px 0;
+  padding: 4px clamp(12px, 2vw, 23px) 18px;
+  border: 1px solid var(--ph-line);
+  border-radius: var(--wiki-radius);
+  background: var(--ph-card);
+}
+.vp-doc .phasor-example h3 { margin: 12px 0; }
+.phasor-example .details { margin-bottom: 0; }
+.phasor-lab { display: grid; gap: 13px; min-width: 0; }
+.phasor-controls { display: grid; gap: 9px; }
+.phasor-slider { display: grid; gap: 5px; }
+.phasor-slider span { display: flex; justify-content: space-between; gap: 10px; font-weight: 600; }
+.phasor-slider output { font-variant-numeric: tabular-nums; color: var(--ph-blue); }
+.phasor-slider input { width: 100%; min-height: 32px; accent-color: var(--ph-blue); }
+.phasor-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.phasor-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.phasor-lab button {
+  border-radius: 7px;
+  border: 1px solid var(--ph-line);
+  background: var(--ph-card);
+  color: var(--ph-ink);
+  min-height: 36px;
+  padding: 4px 9px;
+  font: inherit;
+  font-size: 13px;
+}
+.phasor-lab button:is(:hover, [aria-selected="true"], [aria-pressed="true"]) { border-color: var(--ph-blue); color: var(--ph-blue); }
+.phasor-lab button:focus-visible, .meter-hit:focus-visible { outline: 2px solid var(--ph-blue); outline-offset: 2px; }
+.phasor-lab button.phasor-play { color: var(--ph-card); border-color: var(--ph-blue); background: var(--ph-blue); }
+.phasor-lab button.phasor-case { background: transparent; color: var(--ph-muted); border-color: transparent; justify-self: start; text-align: left; padding-inline: 0; }
+.phasor-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 4fr);
+  align-items: stretch;
+  gap: 10px;
+}
+.phasor-panel { min-width: 0; padding: 10px; border: 1px solid var(--ph-line); border-radius: var(--wiki-radius); background: var(--ph-card); }
+.phasor-panel strong { font-size: 13px; }
+.phasor-panel svg { height: 228px !important; }
+.phasor-diagram { fill: none; stroke: var(--ph-ink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.phasor-panel svg text, .phasor-diagram text { stroke: none; fill: var(--ph-ink); font-size: 14px; }
+.phasor-panel .phasor-phi { font-weight: 700; }
+.phasor-grid, .phasor-axis, .phasor-extension, .phasor-angle, .phasor-cursor { fill: none; stroke-width: 1.15; }
+.phasor-grid { stroke: var(--ph-grid); }
+.phasor-axis { stroke: var(--ph-muted); }
+.phasor-extension { stroke: var(--ph-muted); stroke-dasharray: 4 4; }
+.phasor-angle { stroke: var(--ph-amber); }
+.phasor-cursor { stroke: var(--ph-muted); stroke-dasharray: 3 3; }
+.stroke-u1 { color: var(--ph-blue); }
+.stroke-u2 { color: var(--ph-amber); }
+.stroke-sum { color: var(--ph-green); }
+.phasor-vector, .phasor-trace { fill: none; stroke: currentColor; stroke-width: 2.5; }
+.phasor-vector.stroke-u2, .phasor-trace.stroke-u2 { stroke-dasharray: 5 3; }
+.phasor-vector.stroke-sum, .phasor-trace.stroke-sum { stroke-width: 3.2; }
+.phasor-zero, .diagram-nodes { fill: var(--ph-ink); stroke: none; }
+.vp-doc .phasor-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; list-style: none; margin: 0; padding: 0; }
+.vp-doc .phasor-legend li { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--ph-ink); font-size: 13px; }
+.phasor-legend i { display: block; width: 19px; border-top: 2px solid; }
+.phasor-legend .stroke-u1 i { color: var(--ph-blue); }
+.phasor-legend .stroke-u2 i { color: var(--ph-amber); border-top-style: dashed; }
+.phasor-legend .stroke-sum i { color: var(--ph-green); border-top-width: 3px; }
+.phasor-result { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 5px 12px; padding: 12px; border-radius: var(--wiki-radius); background: var(--ph-card); }
+.phasor-result strong { color: var(--ph-green); font-size: 21px; font-variant-numeric: tabular-nums; }
+.phasor-result code { grid-column: 1 / -1; white-space: normal; overflow-wrap: anywhere; }
+.element-panels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.element-relation { margin-bottom: 0 !important; }
+.meter-ring, .diagram-card { fill: var(--ph-card); }
+.diagram-card { stroke: var(--ph-line); stroke-width: 1; }
+.meter-hit { cursor: help; }
+.meter-hit:is(:hover, :focus-visible) .meter-ring { stroke: var(--ph-blue); stroke-width: 3; }
+.meter-diagram .meter-value { fill: var(--ph-blue); font-size: 17px; font-weight: 700; }
+.vp-doc .meter-reading { margin: 6px 0 0; padding: 7px 9px; border-radius: var(--wiki-radius); background: var(--ph-card); font-size: 13px; }
+@media (max-width: 700px) {
+  .phasor-panels { grid-template-columns: minmax(0, 1fr); }
+  .phasor-panel svg { height: auto !important; max-height: 245px; }
+}
+@media (max-width: 420px) {
+  .vp-doc:has(.phasor-hero) .fig-box { padding: 11px; }
+  .phasor-diagram text { font-size: 18px; }
+  .phasor-panel svg text { font-size: 16px; }
+}
+@media print {
+  .VPDoc:has(.phasor-hero) { background: white; }
+  .phasor-controls { display: none; }
+}
